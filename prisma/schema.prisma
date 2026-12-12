@@ -1,0 +1,37 @@
+model User {
+  id             Int      @id @default(autoincrement())
+  email          String   @unique
+  emailVerified  Boolean  @default(false)
+  phone          String?
+  dateOfBirth    DateTime?
+  /// @encrypted
+  passportNumber String?
+  supportEmail   String?
+  createdAt      DateTime @default(now())
+}
+
+model Payment {
+  id          Int    @id @default(autoincrement())
+  cardNumber  String
+  cvv         String
+  bankAccount String
+}
+
+model Product {
+  id               Int    @id @default(autoincrement())
+  name             String
+  warehouseAddress String
+}
+
+model Student {
+  id          Int    @id @default(autoincrement())
+  name        String
+  parentEmail String
+}
+
+model AuditEvent {
+  id        Int      @id @default(autoincrement())
+  ipAddress String
+  userAgent String
+  createdAt DateTime @default(now())
+}
